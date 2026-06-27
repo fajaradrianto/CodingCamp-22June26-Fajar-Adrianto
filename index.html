@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Expense Tracker</h1>
+      <button id="themeToggle" class="btn-icon">Ganti Tema</button>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card">
+        <span class="label">Total Balance</span>
+        <span class="value" id="totalBalance">Rp 0</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Pengeluaran Bulan Ini</span>
+        <span class="value" id="monthlySpent">Rp 0</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Tambah Transaksi</h2>
+        <form id="txForm" novalidate>
+          <div class="form-group">
+            <label for="itemName">Nama Transaksi</label>
+            <input type="text" id="itemName" placeholder="cth. Makan siang" />
+            <small class="error-msg" id="nameError"></small>
+          </div>
+          <div class="form-group">
+            <label for="amount">Nominal</label>
+            <input type="number" id="amount" placeholder="cth. 25000" />
+            <small class="error-msg" id="amountError"></small>
+          </div>
+          <div class="form-group">
+            <label for="category">Kategori</label>
+            <select id="category">
+              <option value="">Pilih kategori</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+            <small class="error-msg" id="categoryError"></small>
+          </div>
+          <button type="submit" class="btn-submit">Tambah Transaksi</button>
+        </form>
+      </section>
+
+      <section class="panel chart-panel">
+        <h2>Grafik Pengeluaran</h2>
+        <div class="chart-container">
+          <canvas id="pieChart"></canvas>
+        </div>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Daftar Transaksi</h2>
+          <select id="sortSelect">
+            <option value="newest">Urutkan: Terbaru</option>
+            <option value="oldest">Urutkan: Terlama</option>
+            <option value="highest">Urutkan: Nominal Tertinggi</option>
+            <option value="lowest">Urutkan: Nominal Terendah</option>
+          </select>
+        </div>
+        <div id="txList" class="tx-list"></div>
+        <div id="emptyState" class="empty-state">Belum ada transaksi.</div>
+      </section>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
